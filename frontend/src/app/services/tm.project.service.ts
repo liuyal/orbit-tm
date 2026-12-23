@@ -11,7 +11,7 @@ export interface Projects {
     updated_at: string;
     is_active: boolean;
     test_case_count: number;
-    test_cycles_count: number;
+    test_cycle_count: number;
     labels: object[];
 }
 

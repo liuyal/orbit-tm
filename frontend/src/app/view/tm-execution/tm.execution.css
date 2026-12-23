@@ -11,8 +11,8 @@
 
 .execution-details-container {
   padding: 10px;
-  color: #e0e0e0;
-  background-color: #1e1e1e;
+  color: var(--text);
+  background-color: var(--bg);
   overflow: hidden;
   display: flex;
   flex-direction: column;

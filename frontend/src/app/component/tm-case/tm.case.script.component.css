@@ -28,7 +28,7 @@
     display: flex;
     flex-direction: column;
     padding: 25px 20px;
-    background-color: #1a1a1a;
+    background-color: var(--bg);
 }
 
 .script-viewer-container {
@@ -36,8 +36,8 @@
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    border: 1px solid #2e2e2e;
-    border-radius: 6px;
+    border: 1px solid var(--line-soft);
+    border-radius: 8px;
 }
 
 .script-viewer-container app-code-mirror-viewer {

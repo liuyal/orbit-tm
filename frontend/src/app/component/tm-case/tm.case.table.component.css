@@ -16,17 +16,6 @@
   overflow: hidden;
 }
 
-/* ========================= */
-/*   Light Theme (System)    */
-/* ========================= */
-
-@media (prefers-color-scheme: light) {
-  .table-wrapper {
-    background: #ffffff;
-    border: 1px solid #e5e7eb;
-  }
-}
-
 .state-container {
   flex: 1;
   display: flex;
@@ -57,20 +46,20 @@
   flex-direction: column;
   overflow: hidden;
   width: 100%;
-  background-color: #171c25;
+  background-color: var(--bg);
 }
 
 .test-case-table .table-scroll {
   flex: 1;
   overflow: auto;
-  background-color: #171c25;
+  background-color: var(--bg);
 }
 
 .test-case-table table {
   width: 100%;
   border-collapse: separate;
   border-spacing: 0;
-  background-color: #252525;
+  background-color: var(--bg-raised);
 }
 
 .test-case-table th {
@@ -82,13 +71,13 @@
 .test-case-table th {
   padding: 0px 16px;
   text-align: left;
-  color: #fff;
+  color: var(--text-faint);
   font-weight: 600;
-  font-size: 13px;
+  font-size: var(--table-head-font-size);
   text-transform: uppercase;
-  letter-spacing: 0.5px;
-  border-bottom: 2px solid #004090;
-  background-color: #1b1b1b;
+  letter-spacing: 0.07em;
+  border-bottom: 1px solid var(--line);
+  background-color: var(--bg-raised);
 }
 
 /* Column width layout */
@@ -129,11 +118,11 @@
 .test-case-table td,
 .test-case-table .mat-mdc-cell {
   padding: 0px 20px;
-  border-bottom: 1px solid #333;
-  color: #e0e0e0;
-  font-size: 14px;
+  border-bottom: 1px solid var(--line-soft);
+  color: var(--text);
+  font-size: var(--table-font-size);
   vertical-align: middle;
-  background-color: #171c25;
+  background-color: var(--bg-raised);
 }
 
 .test-case-table .mat-mdc-header-row {
@@ -143,7 +132,8 @@
 .test-case-table td:first-child {
   padding-left: 24px;
   font-weight: 500;
-  color: #4da6ff;
+  font-family: var(--mono);
+  color: var(--accent);
 }
 
 .test-case-table td:last-child {
@@ -184,7 +174,7 @@
 .test-case-table tbody tr:hover .mat-mdc-cell,
 .test-case-table .mat-mdc-row:hover td,
 .test-case-table .mat-mdc-row:hover .mat-mdc-cell {
-  background-color: rgb(28, 28, 28);
+  background-color: var(--bg-hover);
 }
 
 .test-case-table tbody tr:last-child td {
@@ -196,14 +186,14 @@
 /* ========================= */
 
 ::ng-deep .tm-case-result-tooltip {
-  --mat-tooltip-container-color: #1b1f27;
-  --mat-tooltip-supporting-text-color: #e0e0e0;
+  --mat-tooltip-container-color: var(--bg-raised);
+  --mat-tooltip-supporting-text-color: var(--text);
   --mat-tooltip-container-shape: 4px;
   --mat-tooltip-supporting-text-size: 12px;
 }
 
 ::ng-deep .tm-case-result-tooltip.mat-mdc-tooltip .mat-mdc-tooltip-surface {
-  border: 1px solid #004090;
+  border: 1px solid var(--line);
   padding: 6px 10px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
 }

@@ -17,7 +17,7 @@
   overflow: hidden;
   height: 100%;
   width: 100%;
-  background-color: #171c25;
+  background-color: var(--bg);
 }
 
 .state-container {
@@ -31,7 +31,7 @@
 .table-scroll {
   flex: 1;
   overflow: auto;
-  background-color: #171c25;
+  background-color: var(--bg);
 }
 
 /* ========================= */
@@ -42,7 +42,7 @@
   width: 100%;
   border-collapse: separate;
   border-spacing: 0;
-  background-color: #252525;
+  background-color: var(--bg-raised);
 }
 
 .execution-table-container th {
@@ -51,13 +51,13 @@
   z-index: 12;
   padding: 0px 16px;
   text-align: center;
-  color: #fff;
+  color: var(--text-faint);
   font-weight: 600;
-  font-size: 13px;
+  font-size: var(--table-head-font-size);
   text-transform: uppercase;
-  letter-spacing: 0.5px;
-  border-bottom: 2px solid #004090;
-  background-color: #1b1b1b;
+  letter-spacing: 0.07em;
+  border-bottom: 1px solid var(--line);
+  background-color: var(--bg-raised);
 }
 
 .execution-table-container th:first-child {
@@ -92,12 +92,12 @@
 .execution-table-container td,
 .execution-table-container .mat-mdc-cell {
   padding: 0px 20px;
-  border-bottom: 1px solid #333;
-  color: #e0e0e0;
-  font-size: 14px;
+  border-bottom: 1px solid var(--line-soft);
+  color: var(--text);
+  font-size: var(--table-font-size);
   text-align: center;
   vertical-align: middle;
-  background-color: #171c25;
+  background-color: var(--bg-raised);
 }
 
 .execution-table-container .mat-mdc-header-row {
@@ -107,7 +107,8 @@
 .execution-table-container td:first-child {
   padding-left: 24px;
   font-weight: 500;
-  color: #4da6ff;
+  font-family: var(--mono);
+  color: var(--accent);
 }
 
 .execution-table-container td:last-child {
@@ -129,7 +130,7 @@
 .execution-table-container tbody tr:hover .mat-mdc-cell,
 .execution-table-container .mat-mdc-row:hover td,
 .execution-table-container .mat-mdc-row:hover .mat-mdc-cell {
-  background-color: rgb(28, 28, 28);
+  background-color: var(--bg-hover);
 }
 
 .execution-table-container tbody tr:last-child td {

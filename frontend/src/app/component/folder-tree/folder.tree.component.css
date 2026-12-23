@@ -10,8 +10,8 @@
 
 .folder-sidebar {
   min-width: 265px;
-  background-color: #252525;
-  border-right: 1px solid #333;
+  background-color: var(--bg-raised);
+  border-right: 1px solid var(--line-soft);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -21,8 +21,8 @@
 
 .folder-header {
   padding: 14px 20px;
-  background-color: #2a2a2a;
-  border-bottom: 1px solid #333;
+  background-color: var(--bg-raised);
+  border-bottom: 1px solid var(--line-soft);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -31,18 +31,21 @@
 
 .folder-header h3 {
   margin: 0;
-  font-size: 16px;
+  font-size: 11.5px;
   font-weight: 600;
-  color: #e0e0e0;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
 }
 
 .folder-total-count {
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
-  color: #9e9e9e;
-  background-color: #3a3a3a;
-  border-radius: 10px;
-  padding: 2px 8px;
+  color: var(--text-dim);
+  background-color: var(--btn);
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 1px 8px;
   min-width: 20px;
   line-height: 16px;
   text-align: center;
@@ -65,33 +68,35 @@
   gap: 8px;
   padding: 7px 20px;
   cursor: pointer;
-  color: #c7c7c7;
+  color: var(--text-dim);
   font-size: 13px;
   white-space: nowrap;
   user-select: none;
+  border-left: 2px solid transparent;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .folder-item:hover {
-  background-color: #2f2f2f;
-  color: #ffffff;
+  background-color: var(--bg-hover);
+  color: var(--text);
 }
 
 .folder-item.selected {
-  background-color: #003d80;
-  color: #ffffff;
+  background-color: var(--accent-soft);
+  border-left-color: var(--accent);
+  color: var(--accent);
 }
 
 .folder-item i.fa-folder,
 .folder-item i.fa-folder-tree {
-  color: #4da6ff;
+  color: var(--text-faint);
   font-size: 13px;
   flex-shrink: 0;
 }
 
 .folder-item.selected i.fa-folder,
 .folder-item.selected i.fa-folder-tree {
-  color: #ffffff;
+  color: var(--accent);
 }
 
 .folder-name {
@@ -103,9 +108,9 @@
 .folder-count {
   font-size: 11px;
   font-weight: 600;
-  color: #9e9e9e;
-  background-color: #3a3a3a;
-  border-radius: 10px;
+  color: var(--text-dim);
+  background-color: var(--btn);
+  border-radius: 99px;
   padding: 1px 7px;
   min-width: 18px;
   line-height: 15px;
@@ -114,8 +119,8 @@
 }
 
 .folder-item.selected .folder-count {
-  color: #ffffff;
-  background-color: rgba(255, 255, 255, 0.2);
+  color: var(--accent);
+  background-color: var(--bg-inset);
 }
 
 .folder-toggle {
@@ -128,12 +133,12 @@
   background: none;
   border: none;
   padding: 0;
-  color: #9e9e9e;
+  color: var(--text-faint);
   cursor: pointer;
 }
 
 .folder-item.selected .folder-toggle {
-  color: #ffffff;
+  color: var(--accent);
 }
 
 .folder-toggle i {

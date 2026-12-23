@@ -3,10 +3,10 @@ import * as echarts from 'echarts';
 export const STATUS_ORDER: string[] = ['NOT_EXECUTED', 'BLOCKED', 'FAIL', 'PASS'];
 
 export const STATUS_COLORS: Record<string, string> = {
-  PASS: '#3fb950',
-  FAIL: '#f44336',
-  BLOCKED: '#2196f3',
-  NOT_EXECUTED: '#757575',
+  PASS: '#5fb87a',
+  FAIL: '#d95f5f',
+  BLOCKED: '#7fa7d4',
+  NOT_EXECUTED: '#6b7280',
 };
 
 export function buildDataViewContent(opt: any): string {
@@ -19,8 +19,8 @@ export function buildDataViewContent(opt: any): string {
 
   const colW = `style="width:120px;min-width:120px;max-width:120px"`;
   const cycleW = `style="width:100px;min-width:100px;max-width:100px"`;
-  const thStyle = `padding:6px 0;border-bottom:1px solid #444;color:#bdbdbd;font-weight:600;text-align:center;white-space:nowrap;`;
-  const tdStyle = `padding:5px 0;border-bottom:1px solid #2e2e2e;text-align:center;color:#e0e0e0;`;
+  const thStyle = `padding:6px 0;border-bottom:1px solid #2b3038;color:#6b7280;font-weight:600;text-align:center;white-space:nowrap;`;
+  const tdStyle = `padding:5px 0;border-bottom:1px solid #23272f;text-align:center;color:#dfe3ea;`;
 
   const th = (txt: string, extra = '') => `<th ${extra} style="${thStyle}">${txt}</th>`;
   const td = (txt: string | number, extra = '') => `<td ${extra} style="${tdStyle}">${txt}</td>`;
@@ -58,19 +58,19 @@ export function buildChartOption(
       top: 6,
       itemSize: 16,
       itemGap: 12,
-      iconStyle: { borderColor: '#9e9e9e' },
-      emphasis: { iconStyle: { borderColor: '#e0e0e0' } },
+      iconStyle: { borderColor: '#949cab' },
+      emphasis: { iconStyle: { borderColor: '#dfe3ea' } },
       feature: {
         dataZoom: { yAxisIndex: 'none', title: { zoom: 'Zoom', back: 'Reset Zoom' } },
         restore: { title: 'Restore' },
         dataView: {
           title: 'Data View',
           readOnly: true,
-          backgroundColor: '#1e1e1e',
-          textareaColor: '#252525',
-          textColor: '#e0e0e0',
-          buttonColor: '#1565c0',
-          buttonTextColor: '#fff',
+          backgroundColor: '#1c1f26',
+          textareaColor: '#101216',
+          textColor: '#dfe3ea',
+          buttonColor: '#4a90e2',
+          buttonTextColor: '#14161a',
           optionToContent: buildDataViewContent,
         },
         saveAsImage: { title: 'Save Image', name: `results-${projectKey}`, pixelRatio: 2 },
@@ -80,16 +80,17 @@ export function buildChartOption(
       trigger: 'axis',
       order: 'seriesDesc',
       axisPointer: { type: 'line' },
-      backgroundColor: '#1a1a1a',
-      borderColor: '#3a3a3a',
+      backgroundColor: '#1c1f26',
+      borderColor: '#2b3038',
       borderWidth: 1,
-      textStyle: { color: '#e0e0e0', fontSize: 10 },
+      textStyle: { color: '#dfe3ea', fontSize: 10 },
     },
     legend: {
       data: STATUS_ORDER.map((s) => s.replace('_', ' ')),
       bottom: 0,
-      textStyle: { color: '#e0e0e0', fontSize: 12 },
+      textStyle: { color: '#949cab', fontSize: 12 },
     },
+    backgroundColor: 'transparent',
     grid: { left: '2%', right: '2%', bottom: '6%', top: '7%', containLabel: true },
     xAxis: {
       type: 'category',
@@ -98,17 +99,18 @@ export function buildChartOption(
       axisLabel: {
         show: true,
         interval: labelInterval,
-        color: '#9e9e9e',
+        color: '#949cab',
         fontSize: 11,
         formatter: (value: string) => labelMap.get(value) ?? value,
       },
-      axisTick: { show: true, interval: labelInterval },
+      axisLine: { lineStyle: { color: '#2b3038' } },
+      axisTick: { show: true, interval: labelInterval, lineStyle: { color: '#2b3038' } },
     },
     yAxis: {
       type: 'value',
       minInterval: 1,
-      axisLabel: { color: '#e0e0e0' },
-      splitLine: { lineStyle: { color: '#333' } },
+      axisLabel: { color: '#949cab' },
+      splitLine: { lineStyle: { color: '#2b3038' } },
     },
     series,
   };
