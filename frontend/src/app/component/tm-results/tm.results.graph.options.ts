@@ -69,7 +69,7 @@ export function buildChartOption(
           backgroundColor: '#1c1f26',
           textareaColor: '#101216',
           textColor: '#dfe3ea',
-          buttonColor: '#d4762a',
+          buttonColor: '#4a90e2',
           buttonTextColor: '#14161a',
           optionToContent: buildDataViewContent,
         },

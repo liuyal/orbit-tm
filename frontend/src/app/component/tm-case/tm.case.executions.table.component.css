@@ -53,7 +53,7 @@
   text-align: center;
   color: var(--text-faint);
   font-weight: 600;
-  font-size: 11px;
+  font-size: var(--table-head-font-size);
   text-transform: uppercase;
   letter-spacing: 0.07em;
   border-bottom: 1px solid var(--line);
@@ -94,7 +94,7 @@
   padding: 0px 20px;
   border-bottom: 1px solid var(--line-soft);
   color: var(--text);
-  font-size: 14px;
+  font-size: var(--table-font-size);
   text-align: center;
   vertical-align: middle;
   background-color: var(--bg-raised);
