@@ -1,8 +1,8 @@
-import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-import { FooterComponent } from './component/footer/footer';
-import { NavbarComponent } from './component/navbar/navbar';
-import { SidebarComponent } from './component/sidebar/sidebar';
+import {ChangeDetectionStrategy, Component, signal} from '@angular/core';
+import {RouterOutlet} from '@angular/router';
+import {FooterComponent} from './component/footer/footer';
+import {NavbarComponent} from './component/navbar/navbar';
+import {SidebarComponent} from './component/sidebar/sidebar';
 
 @Component({
   selector: 'app-root',
@@ -20,7 +20,7 @@ export class App {
   private static readonly SIDEBAR_KEY = 'sidebar-collapsed';
 
   protected readonly title = signal('orbit');
-  protected readonly sidebarCollapsed = signal(localStorage.getItem(App.SIDEBAR_KEY) === 'true');
+  protected readonly sidebarCollapsed = signal(localStorage.getItem(App.SIDEBAR_KEY) !== 'false');
 
   protected toggleSidebar(): void {
     const collapsed = !this.sidebarCollapsed();
