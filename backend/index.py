@@ -58,7 +58,8 @@ app = FastAPI(
     redoc_url=f"/api/{API_VERSION}/tm/redoc",
     openapi_url=f"/api/{API_VERSION}/tm/openapi.json",
     debug=args.debug,
-    lifespan=lifespan
+    lifespan=lifespan,
+    swagger_ui_parameters=None if args.debug else {"supportedSubmitMethods": []}
 )
 
 app.add_middleware(
