@@ -1,6 +1,5 @@
 import { Component, inject, ChangeDetectorRef, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { NavbarComponent } from '../../component/navbar/navbar';
 import { TmCaseDetailComponent } from '../../component/tm-case/tm.case.detail.component';
 import { TmCaseScriptComponent } from '../../component/tm-case/tm.case.script.component';
 import { TmCaseLinksComponent } from '../../component/tm-case/tm.case.links.component';
@@ -11,7 +10,6 @@ import { TestCasesService, TestCases } from '../../services/tm.cases.service';
     selector: 'app-tm-case',
     standalone: true,
     imports: [
-        NavbarComponent,
         TmCaseDetailComponent,
         TmCaseScriptComponent,
         TmCaseLinksComponent,

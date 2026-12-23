@@ -1,6 +1,5 @@
 import { Component, inject, ChangeDetectorRef, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { NavbarComponent } from '../../component/navbar/navbar';
 import { TmProjectsTableComponent } from '../../component/tm-project/tm.project.table.component';
 
 @Component({
@@ -8,7 +7,6 @@ import { TmProjectsTableComponent } from '../../component/tm-project/tm.project.
     standalone: true,
     imports: [
         CommonModule,
-        NavbarComponent,
         TmProjectsTableComponent
     ],
     styleUrls: ['./tm.project.css'],

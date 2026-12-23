@@ -1,0 +1,69 @@
+<aside class="sidebar" [class.is-collapsed]="collapsed()">
+  <button
+    type="button"
+    class="collapse-btn"
+    (click)="toggle.emit()"
+    [attr.aria-expanded]="!collapsed()"
+    [attr.aria-label]="collapsed() ? 'Expand sidebar' : 'Collapse sidebar'"
+    [title]="collapsed() ? 'Expand sidebar' : 'Collapse sidebar'"
+  >
+    <i class="fa-solid" [class.fa-angles-left]="!collapsed()" [class.fa-angles-right]="collapsed()"></i>
+  </button>
+
+  @if (!collapsed()) {
+  <div class="sidebar-header">
+    @if (activeProject(); as project) {
+    <h2>Project</h2>
+    <dl class="kv">
+      <dt>Key</dt>
+      <dd>{{ project.project_key }}</dd>
+      <dt>Cases</dt>
+      <dd>{{ project.test_case_count ?? 0 }}</dd>
+      <dt>Cycles</dt>
+      <dd>{{ project.test_cycle_count ?? 0 }}</dd>
+      <dt>Status</dt>
+      <dd>{{ project.is_active ? 'Active' : 'Inactive' }}</dd>
+    </dl>
+    } @else {
+    <h2>Overview</h2>
+    <dl class="kv">
+      <dt>Projects</dt>
+      <dd>{{ totals().projects }}</dd>
+      <dt>Cases</dt>
+      <dd>{{ totals().cases }}</dd>
+      <dt>Cycles</dt>
+      <dd>{{ totals().cycles }}</dd>
+    </dl>
+    }
+  </div>
+
+  <h2 class="sidebar-title">Projects</h2>
+
+  <ul class="project-list">
+    @for (project of projects(); track project.id) {
+    <li>
+      <a
+        class="project-item"
+        [class.is-active]="project.project_key === activeKey()"
+        [routerLink]="['/projects', project.project_key]"
+      >
+        <span class="pi-name">
+          {{ project.project_key }}
+          <span class="badge" [class.badge-active]="project.is_active" [class.badge-inactive]="!project.is_active">
+            {{ project.is_active ? 'Active' : 'Inactive' }}
+          </span>
+        </span>
+        <span class="pi-meta">
+          {{ project.test_case_count ?? 0 }} cases &middot; {{ project.test_cycle_count ?? 0 }} cycles
+        </span>
+      </a>
+    </li>
+    }
+    @if (loaded() && failed()) {
+    <li class="empty">Could not load projects.</li>
+    } @else if (loaded() && projects().length === 0) {
+    <li class="empty">No projects found.</li>
+    }
+  </ul>
+  }
+</aside>

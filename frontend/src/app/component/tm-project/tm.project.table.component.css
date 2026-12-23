@@ -6,6 +6,9 @@
   overflow: auto;
   width: 100%;
   max-height: calc(80vh - 10px);
+  background-color: var(--bg-raised);
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
 }
 
 /* ========================= */
@@ -24,7 +27,7 @@
 /* ========================= */
 
 .projects-table .mat-mdc-header-row {
-  height: 48px;
+  height: 40px;
 }
 
 .projects-table th {
@@ -33,13 +36,13 @@
   z-index: 50;
   padding: 0 16px;
   text-align: left;
-  font-size: 13px;
+  font-size: 11px;
   font-weight: 600;
-  color: #ffffff;
+  color: var(--text-faint);
   text-transform: uppercase;
-  letter-spacing: 0.5px;
-  background-color: #1b1b1b;
-  border-bottom: 2px solid #004090;
+  letter-spacing: 0.08em;
+  background-color: var(--bg-raised);
+  border-bottom: 1px solid var(--line);
 }
 
 /* ========================= */
@@ -91,7 +94,7 @@
 .projects-table .mat-mdc-row:hover td,
 .projects-table .mat-mdc-row:hover .mat-mdc-cell,
 .projects-table tbody tr:hover td {
-  background-color: #1c1c1c;
+  background-color: var(--bg-hover);
 }
 
 .projects-table tbody tr:last-child td {
@@ -105,13 +108,13 @@
 .projects-table td,
 .projects-table .mat-mdc-cell {
   padding: 0 16px;
-  height: 52px;
-  font-size: 14px;
-  color: #e0e0e0;
+  height: 48px;
+  font-size: 13px;
+  color: var(--text);
   text-align: left;
   vertical-align: middle;
-  background-color: #171c25;
-  border-bottom: 1px solid #2a2d35;
+  background-color: var(--bg-raised);
+  border-bottom: 1px solid var(--line-soft);
   white-space: normal;
   word-break: break-word;
 }
@@ -122,8 +125,9 @@
 }
 
 .projects-table td:first-child {
+  font-family: var(--mono);
   font-weight: 600;
-  color: #4da6ff;
+  color: var(--accent);
 }
 
 .projects-table th:last-child,
@@ -133,44 +137,5 @@
 
 .projects-table td:nth-child(3),
 .projects-table td:nth-child(4) {
-  color: #b0bec5;
-}
-
-/* ========================= */
-/*   Light Theme (System)    */
-/* ========================= */
-
-@media (prefers-color-scheme: light) {
-  .table-wrapper {
-    background: #ffffff;
-    border: 1px solid #e5e7eb;
-  }
-
-  .projects-table th {
-    background-color: #f3f4f6;
-    color: #111827;
-    border-bottom: 2px solid #3b82f6;
-  }
-
-  .projects-table td,
-  .projects-table .mat-mdc-cell {
-    background-color: #ffffff;
-    color: #374151;
-    border-bottom: 1px solid #e5e7eb;
-  }
-
-  .projects-table td:first-child {
-    color: #1d4ed8;
-  }
-
-  .projects-table td:nth-child(3),
-  .projects-table td:nth-child(4) {
-    color: #6b7280;
-  }
-
-  .projects-table .mat-mdc-row:hover td,
-  .projects-table .mat-mdc-row:hover .mat-mdc-cell,
-  .projects-table tbody tr:hover td {
-    background-color: #f9fafb;
-  }
+  color: var(--text-dim);
 }

@@ -32,8 +32,8 @@
   max-width: 400px;
   flex-shrink: 0;
   flex-grow: 0;
-  background-color: #252525;
-  border-right: 1px solid #333;
+  background-color: var(--bg-raised);
+  border-right: 1px solid var(--line-soft);
   display: flex;
   flex-direction: column;
   overflow: auto;
@@ -41,8 +41,8 @@
 
 .execution-list-header {
   padding: 10px 20px;
-  background-color: #2a2a2a;
-  border-bottom: 1px solid #333;
+  background-color: var(--bg-raised);
+  border-bottom: 1px solid var(--line-soft);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -52,17 +52,19 @@
 
 .execution-list-header h3 {
   margin: 0;
-  font-size: 16px;
+  font-size: 12px;
   font-weight: 600;
-  color: #e0e0e0;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-faint);
 }
 
 .execution-count {
   font-size: 11px;
   font-weight: 600;
-  background-color: #3a3a3a;
-  color: #aaa;
-  border-radius: 10px;
+  background-color: var(--btn);
+  color: var(--text-dim);
+  border-radius: 999px;
   padding: 2px 8px;
 }
 
@@ -71,8 +73,8 @@
   flex-direction: row;
   gap: 4px;
   padding: 8px 12px;
-  background-color: #252525;
-  border-bottom: 1px solid #333;
+  background-color: var(--bg-raised);
+  border-bottom: 1px solid var(--line-soft);
   flex-shrink: 0;
 }
 
@@ -81,26 +83,26 @@
   padding: 4px 8px;
   font-size: 11px;
   font-weight: 600;
-  border: 1px solid #3a3a3a;
-  border-radius: 4px;
-  background-color: #2a2a2a;
-  color: #aaa;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background-color: var(--btn);
+  color: var(--text-dim);
   cursor: pointer;
   transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
   text-transform: uppercase;
-  letter-spacing: 0.4px;
+  letter-spacing: 0.07em;
 }
 
 .sort-btn:hover {
-  background-color: #333;
-  color: #e0e0e0;
-  border-color: #555;
+  background-color: var(--btn-hover);
+  color: var(--text);
+  border-color: var(--btn-border-hover);
 }
 
 .sort-btn.active {
-  background-color: #1a2e45;
-  color: #7db8f7;
-  border-color: #2a5080;
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent);
 }
 
 .execution-group-header {
@@ -108,8 +110,8 @@
   align-items: center;
   gap: 8px;
   padding: 6px 14px;
-  background-color: #1e1e1e;
-  border-bottom: 1px solid #2a2a2a;
+  background-color: var(--bg-inset);
+  border-bottom: 1px solid var(--line-soft);
   position: sticky;
   top: 0;
   z-index: 1;
@@ -118,12 +120,12 @@
 }
 
 .execution-group-header:hover {
-  background-color: #252525;
+  background-color: var(--bg-hover);
 }
 
 .group-chevron {
   font-size: 16px;
-  color: #555;
+  color: var(--text-faint);
   margin-left: auto;
   flex-shrink: 0;
   display: inline-flex;
@@ -134,7 +136,7 @@
 }
 
 .execution-group-header:hover .group-chevron {
-  color: #999;
+  color: var(--text-dim);
 }
 
 .group-chevron.collapsed {
@@ -150,10 +152,10 @@
 
 .group-label {
   font-size: 11px;
-  font-weight: 700;
-  color: #bbb;
+  font-weight: 600;
+  color: var(--text-dim);
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.08em;
   flex: 1;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -163,9 +165,9 @@
 .group-count {
   font-size: 10px;
   font-weight: 600;
-  background-color: #2a2a2a;
-  color: #888;
-  border-radius: 8px;
+  background-color: var(--btn);
+  color: var(--text-faint);
+  border-radius: 999px;
   padding: 1px 6px;
   flex-shrink: 0;
 }
@@ -182,17 +184,17 @@
   flex-direction: row;
   align-items: stretch;
   cursor: pointer;
-  border-bottom: 1px solid #2e2e2e;
+  border-bottom: 1px solid var(--line-soft);
   transition: background-color 0.12s ease;
   min-height: 56px;
 }
 
 .execution-list-item:hover {
-  background-color: #2e2e2e;
+  background-color: var(--bg-hover);
 }
 
 .execution-list-item.selected {
-  background-color: #1a2e45;
+  background-color: var(--accent-soft);
 }
 
 .result-bar {
@@ -213,13 +215,14 @@
 .execution-key {
   font-size: 12px;
   font-weight: 600;
-  color: #7db8f7;
-  letter-spacing: 0.4px;
+  font-family: var(--mono);
+  color: var(--accent);
+  letter-spacing: 0.02em;
 }
 
 .execution-title {
   font-size: 12px;
-  color: #c8ccd0;
+  color: var(--text);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -232,16 +235,5 @@
   align-items: stretch;
   justify-content: center;
   overflow: hidden;
-}
-
-/* ========================= */
-/*   Light Theme (System)    */
-/* ========================= */
-
-@media (prefers-color-scheme: light) {
-  .table-wrapper {
-    background: #ffffff;
-    border: 1px solid #e5e7eb;
-  }
 }
 

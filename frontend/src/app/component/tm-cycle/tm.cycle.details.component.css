@@ -33,27 +33,27 @@
   display: flex;
   flex-direction: row;
   align-items: stretch;
-  background-color: #2a2a2a;
-  border-bottom: 1px solid #383838;
+  background-color: var(--bg-raised);
+  border-bottom: 1px solid var(--line);
   flex-shrink: 0;
 }
 
 .cycle-status-accent {
-  width: 5px;
+  width: 4px;
   flex-shrink: 0;
-  background-color: #555;
+  background-color: var(--text-faint);
 }
 
 .cycle-status-accent.status-complete {
-  background-color: #3fb950;
+  background-color: var(--good);
 }
 
 .cycle-status-accent.status-in_progress {
-  background-color: #f7ff1a;
+  background-color: var(--warn);
 }
 
 .cycle-status-accent.status-not_started {
-  background-color: #888;
+  background-color: var(--text-faint);
 }
 
 .cycle-header-content {
@@ -82,10 +82,11 @@
 }
 
 .cycle-key-label {
-  font-size: 14px;
-  font-weight: 700;
-  color: #7db8f7;
-  letter-spacing: 0.5px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: var(--mono);
+  color: var(--accent);
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
@@ -93,15 +94,16 @@
   margin: 0;
   font-size: 18px;
   font-weight: 600;
-  color: #e8e8e8;
+  color: var(--text);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .cycle-project-key {
-  font-size: 14px;
-  color: #888;
+  font-size: 13px;
+  font-family: var(--mono);
+  color: var(--text-dim);
 }
 
 /* ========================= */
@@ -129,12 +131,12 @@
 
 .section-label {
   margin: 0;
-  font-size: 14px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 1px;
-  color: #666;
-  border-bottom: 1px solid #2e2e2e;
+  letter-spacing: 0.08em;
+  color: var(--text-faint);
+  border-bottom: 1px solid var(--line-soft);
   padding-bottom: 10px;
 }
 
@@ -151,21 +153,21 @@
 }
 
 .field-label {
-  font-size: 12px;
-  color: #666;
+  font-size: 11px;
+  color: var(--text-faint);
   text-transform: uppercase;
-  letter-spacing: 0.6px;
+  letter-spacing: 0.07em;
 }
 
 .field-value {
-  font-size: 16px;
-  color: #c8ccd0;
+  font-size: 15px;
+  color: var(--text);
 }
 
 .detail-text {
   margin: 0;
-  font-size: 16px;
-  color: #b0b4ba;
+  font-size: 15px;
+  color: var(--text-dim);
   line-height: 1.8;
   white-space: pre-wrap;
 }
@@ -185,57 +187,58 @@
   align-items: center;
   justify-content: space-between;
   padding: 8px 12px;
-  background-color: #232323;
-  border: 1px solid #2e2e2e;
+  background-color: var(--bg-raised);
+  border: 1px solid var(--line-soft);
   border-radius: 6px;
   font-size: 13px;
 }
 
 .exec-key {
-  color: #7db8f7;
+  color: var(--accent);
+  font-family: var(--mono);
   font-weight: 500;
   font-size: 12px;
-  letter-spacing: 0.4px;
+  letter-spacing: 0.02em;
 }
 
 .exec-status {
-  font-size: 11px;
-  font-weight: 700;
+  font-size: 10.5px;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
-  padding: 2px 8px;
-  border-radius: 4px;
-  background-color: #2e2e2e;
-  color: #aaa;
+  letter-spacing: 0.07em;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background-color: var(--btn);
+  color: var(--text-dim);
 }
 
 .exec-status-pass,
 .exec-status-passed {
-  background-color: rgba(63, 185, 80, 0.15);
-  color: #3fb950;
+  background-color: var(--good-soft);
+  color: var(--good);
 }
 
 .exec-status-fail,
 .exec-status-failed {
-  background-color: rgba(248, 81, 73, 0.15);
-  color: #f85149;
+  background-color: var(--bad-soft);
+  color: var(--bad);
 }
 
 .exec-status-blocked {
-  background-color: rgba(210, 153, 34, 0.15);
-  color: #d29922;
+  background-color: var(--warn-soft);
+  color: var(--warn);
 }
 
 .exec-status-not_executed,
 .exec-status-skip,
 .exec-status-skipped {
-  background-color: rgba(136, 136, 136, 0.12);
-  color: #888;
+  background-color: var(--btn);
+  color: var(--text-faint);
 }
 
 .exec-status-in_progress {
-  background-color: rgba(88, 166, 255, 0.15);
-  color: #58a6ff;
+  background-color: var(--accent-soft);
+  color: var(--accent);
 }
 
 /* ========================= */
@@ -244,10 +247,10 @@
 
 .progress-bar-track {
   display: flex;
-  height: 12px;
-  border-radius: 6px;
+  height: 9px;
+  border-radius: 999px;
   overflow: hidden;
-  background-color: #1e1e1e;
+  background-color: var(--bg-inset);
   gap: 2px;
 }
 
@@ -269,7 +272,7 @@
   align-items: center;
   gap: 6px;
   font-size: 13px;
-  color: #b0b4ba;
+  color: var(--text-dim);
 }
 
 .legend-dot {
@@ -280,41 +283,41 @@
 }
 
 .legend-label {
-  color: #888;
-  font-size: 12px;
+  color: var(--text-faint);
+  font-size: 11px;
   text-transform: uppercase;
-  letter-spacing: 0.4px;
+  letter-spacing: 0.07em;
 }
 
 .legend-count {
-  font-weight: 700;
-  color: #c8ccd0;
+  font-weight: 600;
+  color: var(--text);
   font-size: 13px;
 }
 
 .legend-total .legend-label,
 .legend-total .legend-count {
-  color: #e8e8e8;
+  color: var(--text);
 }
 
 /* Progress segment colours */
 .progress-seg-pass {
-  background-color: #3fb950;
+  background-color: var(--good);
 }
 
 .progress-seg-fail {
-  background-color: #f85149;
+  background-color: var(--bad);
 }
 
 .progress-seg-blocked {
-  background-color: #58a6ff;
+  background-color: var(--info);
 }
 
 .progress-seg-in_progress {
-  background-color: #d29922;
+  background-color: var(--warn);
 }
 
 .progress-seg-not_executed {
-  background-color: #2e2e2e;
-  border: 1px solid #444;
+  background-color: var(--btn);
+  border: 1px solid var(--line);
 }

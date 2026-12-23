@@ -1,7 +1,6 @@
 import { Component, inject, ChangeDetectorRef, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { forkJoin } from 'rxjs';
-import { NavbarComponent } from '../../component/navbar/navbar';
 import { LoaderComponent } from '../../component/loader/loader.component';
 import { EmptyStateComponent } from '../../component/empty-state/empty.state.component';
 import { ErrorStateComponent } from '../../component/error-state/error.state.component';
@@ -15,7 +14,6 @@ import { TestCycleExecution } from '../../services/tm.cycles.service';
     selector: 'app-tm-execution',
     standalone: true,
     imports: [
-        NavbarComponent,
         LoaderComponent,
         EmptyStateComponent,
         ErrorStateComponent,

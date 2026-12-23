@@ -1,19 +1,22 @@
-<nav class="navbar">
-  <a class="navbar-brand" href="/">
-    <i class="fa-solid fa-rocket"></i>
-    <span>ORBIT</span>
+<header class="topbar">
+  <a class="brand" href="/">
+    <span class="brand-mark"><i class="fa-solid fa-rocket"></i></span>
+    <div>
+      <h1>ORBIT</h1>
+      <p class="brand-sub">{{ subtitle() }}</p>
+    </div>
   </a>
 
-  @if (showApiButton) {
-  <a href="/api/v1/tm/docs" class="api-docs-button" target="_blank">
-    <i class="fa-solid fa-code"></i>
-  </a>
-  }
-
-  @if (showBackButton) {
-  <button class="back-button" (click)="handleBackClick()">
-    <i class="fa-solid fa-arrow-left"></i>
-    {{ backButtonText }}
-  </button>
-  }
-</nav>
+  <div class="topbar-actions">
+    @if (back(); as target) {
+    <button class="btn" (click)="goBack()">
+      <i class="fa-solid fa-arrow-left"></i>
+      {{ target.text }}
+    </button>
+    }
+    <a href="/api/v1/tm/docs" class="btn btn-primary" target="_blank" rel="noopener">
+      <i class="fa-solid fa-code"></i>
+      API docs
+    </a>
+  </div>
+</header>

@@ -35,13 +35,13 @@
 
 .section-label {
     margin: 0;
-    font-size: 14px;
-    font-weight: 700;
+    font-size: 12px;
+    font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.9px;
-    color: #666;
-    border-bottom: 1px solid #2e2e2e;
-    padding-bottom: 2px;
+    letter-spacing: 0.08em;
+    color: var(--text-faint);
+    border-bottom: 1px solid var(--line-soft);
+    padding-bottom: 6px;
 }
 
 .detail-grid {
@@ -57,15 +57,15 @@
 }
 
 .field-label {
-    font-size: 14px;
-    color: #666;
+    font-size: 11px;
+    color: var(--text-faint);
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.07em;
 }
 
 .field-value {
     font-size: 16px;
-    color: #c8ccd0;
+    color: var(--text);
     display: flex;
     align-items: center;
     gap: 6px;
@@ -74,7 +74,7 @@
 .detail-text {
     margin: 0;
     font-size: 16px;
-    color: #b0b4ba;
+    color: var(--text-dim);
     line-height: 1.7;
     white-space: pre-wrap;
 }
@@ -95,14 +95,14 @@
 .tag {
     font-size: 12px;
     padding: 3px 10px;
-    border-radius: 5px;
-    background-color: #2a2d35;
-    color: #9da5b4;
-    border: 1px solid #3a3f4a;
+    border-radius: 999px;
+    background-color: var(--bg-hover);
+    color: var(--text-dim);
+    border: 1px solid var(--line);
 }
 
 .tag.frequency {
-    background-color: rgba(88, 166, 255, 0.1);
-    color: #58a6ff;
-    border-color: rgba(88, 166, 255, 0.25);
+    background-color: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--accent);
 }

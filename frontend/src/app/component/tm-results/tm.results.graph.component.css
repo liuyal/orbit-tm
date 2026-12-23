@@ -32,10 +32,10 @@
   justify-content: space-between;
   width: 100%;
   padding: 6px 14px;
-  background: #252525;
-  border: 1px solid #4a4a4a;
+  background: var(--bg-inset);
+  border: 1px solid var(--line);
   border-radius: 5px;
-  color: #e0e0e0;
+  color: var(--text);
   font-size: 12px;
   font-weight: 500;
   cursor: pointer;
@@ -46,27 +46,27 @@
 
 .dropdown-trigger:hover,
 .dropdown-trigger:focus {
-  border-color: #1565c0;
-  background: #2c2c2c;
+  border-color: var(--accent);
+  background: var(--bg-hover);
 }
 
 .dropdown-trigger i {
   font-size: 12px;
-  color: #9e9e9e;
+  color: var(--text-dim);
   transition: color 0.15s;
 }
 
 .dropdown-trigger:hover i {
-  color: #e0e0e0;
+  color: var(--text);
 }
 
 .dropdown-panel {
   position: absolute;
   right: 0;
   min-width: 100%;
-  background: #252525;
-  border: 1px solid #4a4a4a;
-  border-radius: 5px;
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-radius: 6px;
   overflow: hidden;
   z-index: 100;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
@@ -75,20 +75,20 @@
 .dropdown-item {
   padding: 8px 16px;
   font-size: 12px;
-  color: #c0c0c0;
+  color: var(--text-dim);
   cursor: pointer;
   letter-spacing: 0.04em;
   transition: background 0.12s, color 0.12s;
 }
 
 .dropdown-item:hover {
-  background: #1e3a5f;
-  color: #fff;
+  background: var(--bg-hover);
+  color: var(--text);
 }
 
 .dropdown-item.selected {
-  color: #fff;
-  background: #1565c0;
+  color: var(--accent);
+  background: var(--accent-soft);
   font-weight: 600;
 }
 

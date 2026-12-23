@@ -13,9 +13,9 @@ import pytest
 
 from .test_base import OrbitTMBaseTest
 
-PROJECT_COUNT = 2
-TEST_CASES_COUNT = 50
-TEST_CYCLES_COUNT = 10
+PROJECT_COUNT = 50
+TEST_CASES_COUNT = 5
+TEST_CYCLES_COUNT = 1
 
 
 @pytest.mark.order(5)

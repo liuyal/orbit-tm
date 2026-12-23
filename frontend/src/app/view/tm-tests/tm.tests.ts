@@ -1,6 +1,5 @@
 import { Component, inject, ChangeDetectorRef, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { NavbarComponent } from '../../component/navbar/navbar';
 import { TmCasesTableComponent } from '../../component/tm-case/tm.case.table.component';
 import { TmCyclesTableComponent } from '../../component/tm-cycle/tm.cycle.table.component';
 import { TmResultsGraphComponent } from '../../component/tm-results/tm.results.graph.component';
@@ -9,7 +8,6 @@ import { TmResultsGraphComponent } from '../../component/tm-results/tm.results.g
     selector: 'app-tm-tests',
     standalone: true,
     imports: [
-        NavbarComponent,
         TmCasesTableComponent,
         TmCyclesTableComponent,
         TmResultsGraphComponent

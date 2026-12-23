@@ -10,11 +10,11 @@ export interface ProgressSegment {
 }
 
 export const RESULT_COLORS: Record<string, string> = {
-    pass: '#3fb950',
-    fail: '#f85149',
-    blocked: '#58a6ff',
-    in_progress: '#d29922',
-    not_executed: '#757575',
+    pass: '#5fb87a',
+    fail: '#d95f5f',
+    blocked: '#7fa7d4',
+    in_progress: '#d9a441',
+    not_executed: '#6b7280',
 };
 
 const BUCKET_LABELS: Record<string, string> = {

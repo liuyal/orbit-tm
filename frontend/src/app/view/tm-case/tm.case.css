@@ -10,8 +10,8 @@
 }
  .case-details-container {
   padding: 0px;
-  color: #e0e0e0;
-  background-color: #1e1e1e;
+  color: var(--text);
+  background-color: var(--bg);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -20,8 +20,8 @@
 
 .case-executions-container {
   padding: 0px;
-  color: #e0e0e0;
-  background-color: #1e1e1e;
+  color: var(--text);
+  background-color: var(--bg);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -50,8 +50,8 @@
 
 .tabs-container {
   border-radius: 0;
-  background-color: #1e1e1e;
-  border-bottom: 1px solid #333;
+  background-color: var(--bg);
+  border-bottom: 1px solid var(--line);
   height: 50px;
 }
 
@@ -65,14 +65,14 @@
 
 .tab {
   border-radius: 0;
-  padding: 8px 30px;
-  background-color: #1e1e1e;
+  padding: 8px 24px;
+  background-color: transparent;
   border: none;
-  color: #ffffffff;
-  font-size: 16px;
+  color: var(--text-dim);
+  font-size: 14px;
   font-weight: 500;
   cursor: pointer;
-  border-bottom: 1px solid #333;
+  border-bottom: 2px solid transparent;
   transition: all 0.2s;
   display: flex;
   align-items: center;
@@ -81,8 +81,8 @@
 
 .tab:hover {
   border-radius: 0;
-  color: #e0e0e0;
-  background-color: #252525;
+  color: var(--text);
+  background-color: var(--bg-hover);
 }
 
 .tab:focus {
@@ -92,15 +92,15 @@
 
 .tab.active {
   border-radius: 0;
-  color: #ffffff;
-  background-color: #2a2a2a;
-  border-bottom-color: #0057adff;
+  color: var(--accent);
+  background-color: transparent;
+  border-bottom-color: var(--accent);
 }
 
 .tab-content {
   padding: 0px;
-  color: #e0e0e0;
-  background-color: #1e1e1e;
+  color: var(--text);
+  background-color: var(--bg);
   height: calc(100vh - 90px);
   overflow: hidden;
   display: flex;
