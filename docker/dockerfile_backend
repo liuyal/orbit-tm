@@ -18,8 +18,8 @@ RUN sed -i 's/https/http/g' /etc/apk/repositories && \
     sed -i 's/http:/https:/g' /etc/apk/repositories
 
 # Environment variables
-ENV PYTHONPATH=/home/orbit
-ENV MONGODB_HOST=mongodb-app
+ENV PYTHONPATH=/home/orbit-tm
+ENV MONGODB_HOST=mongodb
 
 # Copy requirements file and install dependencies
 COPY requirements.txt /tmp/requirements.txt

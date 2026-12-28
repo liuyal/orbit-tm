@@ -20,6 +20,7 @@ services:
     env_file:
       - ../env/.env
     environment:
+      - PYTHONPATH=/home/orbit-tm
       - MONGODB_HOST=mongodb
     depends_on:
       - mongodb
