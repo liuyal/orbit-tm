@@ -1,21 +1,24 @@
 services:
-
-  tm-frontend:
+  orbit-tm-frontend:
     build:
       context: ..
       dockerfile: docker/dockerfile_frontend
-    image: tm-frontend:latest
-    container_name: tm-frontend
+    image: orbit-tm-frontend:latest
+    container_name: orbit-tm-frontend
     restart: unless-stopped
+    depends_on:
+      - orbit-tm-backend
+    ports:
+      - "127.0.0.1:8080:80"
     networks:
       - orbit-net
 
-  tm-backend:
+  orbit-tm-backend:
     build:
       context: .
       dockerfile: dockerfile_backend
-    image: tm-backend:latest
-    container_name: tm-backend
+    image: orbit-tm-backend:latest
+    container_name: orbit-tm-backend
     restart: unless-stopped
     env_file:
       - ../env/.env
@@ -27,7 +30,7 @@ services:
     ports:
       - "5000:5000"
     volumes:
-      - ../:/home/orbit
+      - ../:/home/orbit-tm
     networks:
       - orbit-net
 
@@ -39,7 +42,7 @@ services:
     container_name: mongodb
     restart: unless-stopped
     mem_limit: 1g
-    command: ["mongod", "--wiredTigerCacheSizeGB", "0.5"]
+    command: [ "mongod", "--wiredTigerCacheSizeGB", "0.5" ]
     ports:
       - "27017:27017"
     volumes:

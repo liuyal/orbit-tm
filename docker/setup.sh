@@ -23,7 +23,6 @@ show_help() {
 
 ORBIT_NAMES=(orbit-tm-frontend orbit-tm-backend mongodb)
 
-
 # Load environment variables from .env file if it exists
 if [ -f ../env/.env ]; then
   echo "Loading environment variables from .env file..."
@@ -86,16 +85,15 @@ fi
 
 if [[ -n "$BUILD_FLAG" ]]; then
   echo "Building docker images..."
-  docker compose -f docker-compose.yml build
+  docker compose -f docker-compose.yml build || exit $?
 fi
 
 if [[ -n "$START_FLAG" ]]; then
   # Shared network with the landing portal (orbit-landing repo)
-  docker network inspect orbit-net >/dev/null 2>&1 || docker network create orbit-net
+  docker network inspect orbit-net >/dev/null 2>&1 || docker network create orbit-net || exit $?
   echo "Starting Docker containers..."
-  docker compose -f docker-compose.yml up -d $FORCE_RECREATE_FLAG
+  docker compose -f docker-compose.yml up -d $FORCE_RECREATE_FLAG || exit $?
   echo "Orbit is served at /tm/ through the landing portal (orbit-landing)"
 fi
-
 
 echo "Docker setup complete"
